@@ -1,0 +1,50 @@
+LABORATORY WORK 3 — IN-MEMORY TASK MANAGER
+============================================
+
+Repository: https://github.com/oojoseph67/basics-backend-lab03-task-manager
+Initial code commit: 9c33862
+
+WHAT WAS BUILT
+--------------
+- `Models.kt` — `Task` data class, `Priority`, sealed `TaskResult`
+  (`Success`, `ValidationError`, `NotFound`).
+- `TaskRepository.kt` — in-memory CRUD (create, list, toggle, delete),
+  search by title/description, statistics (total/completed/pending).
+- `TaskService.kt` — validation layer returning `TaskResult`.
+- `Main.kt` — interactive console menu:
+  1 list, 2 create, 3 toggle, 4 delete, 5 search, 6 statistics, 0 exit.
+
+HOW TO RUN
+----------
+    ./gradlew -q run --console=plain
+Follow the on-screen menu numbers; choose 0 to exit.
+
+SCREENSHOTS (IntelliJ window only)
+----------------------------------
+- screenshots/01-create-and-list.png     — creating two tasks with tags, then `1`
+  listing them with status boxes and tags.
+- screenshots/02-toggle-search-stats.png — toggling task 1, searching `lab`,
+  viewing statistics (total / completed / pending).
+- screenshots/03-delete-and-list.png     — deleting task 2 and listing remaining
+  tasks.
+
+All screenshots were produced from real `./gradlew -q run` sessions with piped
+menu input. For readability the repeated menu-navigation lines (`1. List ...`,
+`Choose an option:`) are filtered out of the captured output by `sed`; the
+application code itself is unchanged.
+
+DELIVERABLES CHECKLIST
+----------------------
+[x] Data classes + sealed class result type
+[x] Repository interface/implementation with CRUD, search and statistics
+[x] Service layer with validation
+[x] Interactive console menu
+[x] Screenshots of create, list, toggle, search, stats, delete (IntelliJ only)
+[x] README.md and notes.txt
+[x] Public GitHub repository pushed
+
+DEVIATIONS / NOTES
+------------------
+- `standardInput = System.in` is configured for the Gradle `run` task so
+  interactive console usage works from the IntelliJ terminal.
+- Screenshot output filters menu lines only (see above); no functional changes.
